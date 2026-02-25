@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Video Interactivo H5P</title>
+  <!-- CDN de H5P Standalone CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/h5p-standalone@3.8.0/dist/styles/h5p.css">
+</head>
+<body style="margin:0; padding:0;">
+  <div id="h5p-container" style="width:100%; height:100vh;"></div>
+
+  <!-- CDN de H5P Standalone JS -->
+  <script src="https://cdn.jsdelivr.net/npm/h5p-standalone@3.8.0/dist/main.bundle.js" charset="UTF-8"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const el = document.getElementById('h5p-container');
+      new H5PStandalone.H5P(el, {
+        h5pJsonPath: '.',  // '.' porque h5p.json está en la raíz del repo
+        frameJs: 'https://cdn.jsdelivr.net/npm/h5p-standalone@3.8.0/dist/frame.bundle.js',
+        frameCss: 'https://cdn.jsdelivr.net/npm/h5p-standalone@3.8.0/dist/styles/h5p.css',
+        // Opcional: activa frame si quieres barra de navegación/fullscreen
+        frame: true,
+        // Si tu H5P es un video interactivo, ajusta height si es necesario
+      });
+    });
+  </script>
+</body>
+</html>
